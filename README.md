@@ -114,10 +114,29 @@ Integration tests require a running MongoDB instance at `localhost:27017` (any l
 
 ```bash
 npm install
-npm test
+npm test              # unit + integration
+npm run test:unit     # no database required
+npm run test:integration
 ```
 
 Tests use the `triniclassifieds` database. The 1.x driver requires MongoDB 4.4 or earlier; newer server versions are supported in the planned 2.x release.
+
+CI runs on GitHub Actions against MongoDB 4.4 with Node 18, 20, and 22.
+
+## Roadmap (2.x modernization)
+
+Planned breaking changes for a future **2.0.0** release:
+
+| Area | Current (1.x) | Planned (2.x) |
+|------|---------------|---------------|
+| Connections | Open/close per operation | Shared `MongoClient` pool |
+| Driver | `mongodb` 2.x | `mongodb` 6.x |
+| API | Callbacks only | Callbacks + Promises |
+| Results | Driver 2.x shapes | Normalized result objects |
+
+Non-breaking improvements in recent 1.x releases include accurate documentation, CI, unit tests, and collection-bound objects from `using()` for safe concurrent access.
+
+See [GitHub Issues](https://github.com/wryi/mongo-crud/issues) for tracking.
 
 ## Dependencies
 
