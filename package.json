@@ -1,0 +1,42 @@
+{
+  "name": "mongo-crud",
+  "version": "1.0.3",
+  "description": "A simple CRUD interface library for MongoDB on the Node.js platform.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mongodb": "^2.0.48"
+  },
+  "devDependencies": {
+    "chai": "^3.5.0",
+    "mocha": "^10.8.2"
+  },
+  "scripts": {
+    "test": "mocha test/**/*.test.js",
+    "test:integration": "mocha test/**/*.test.js",
+    "test:unit": "mocha test/unit/**/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wryi/mongo-crud.git"
+  },
+  "keywords": [
+    "mongo",
+    "crud",
+    "nodejs"
+  ],
+  "author": "Cherlton Millette <cherlton.millette@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/wryi/mongo-crud/issues"
+  },
+  "homepage": "https://github.com/wryi/mongo-crud#readme"
+}
