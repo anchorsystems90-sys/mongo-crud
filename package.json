@@ -1,13 +1,14 @@
 {
   "name": "mongo-crud",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A simple CRUD interface library for MongoDB on the Node.js platform.",
   "main": "index.js",
   "files": [
     "index.js",
     "lib/",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"

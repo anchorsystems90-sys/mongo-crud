@@ -1,5 +1,10 @@
 # Mongo-CRUD
 
+[![CI](https://github.com/wryi/mongo-crud/actions/workflows/test.yml/badge.svg)](https://github.com/wryi/mongo-crud/actions/workflows/test.yml)
+[![npm version](https://img.shields.io/npm/v/mongo-crud.svg)](https://www.npmjs.com/package/mongo-crud)
+[![License: MIT](https://img.shields.io/npm/l/mongo-crud.svg)](https://github.com/wryi/mongo-crud/blob/main/LICENSE)
+[![Node.js](https://img.shields.io/node/v/mongo-crud)](https://nodejs.org/)
+
 A simple CRUD wrapper for MongoDB on Node.js. The library exposes named database instances and collection-bound operations (`insert`, `find`, `update`, `remove`).
 
 **Requirements:** Node.js 18+ and a running MongoDB instance.
@@ -145,3 +150,7 @@ See [GitHub Issues](https://github.com/wryi/mongo-crud/issues) for tracking.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
