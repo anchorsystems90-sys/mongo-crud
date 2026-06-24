@@ -34,6 +34,14 @@ describe('InstanceManager', function () {
 			assert.isFunction(db.TC('people').update);
 			assert.isFunction(db.TC('people').remove);
 		});
+
+		it('should return independent collection objects for concurrent use.', function () {
+			var people = db.TC('people');
+			var orders = db.TC('orders');
+
+			assert.notEqual(people, orders);
+			assert.notEqual(people, db.TC);
+		});
 	})
 });
 

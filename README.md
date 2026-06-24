@@ -41,7 +41,7 @@ db.create({
 });
 ```
 
-After `create`, use `db.TC(collectionName)` to get a collection-bound interface. Collection names are lowercased internally.
+After `create`, use `db.TC(collectionName)` to get a collection-bound interface. Each call returns an independent object, so concurrent operations on different collections are safe. Collection names are lowercased internally.
 
 `create` throws if:
 
