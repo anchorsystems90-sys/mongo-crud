@@ -1,11 +1,17 @@
 # Mongo-CRUD
 
-[![CI](https://github.com/wryi/mongo-crud/actions/workflows/test.yml/badge.svg)](https://github.com/wryi/mongo-crud/actions/workflows/test.yml)
+[![CI](https://img.shields.io/badge/tests-GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)](https://github.com/wryi/mongo-crud/actions)
 [![npm version](https://img.shields.io/npm/v/mongo-crud.svg)](https://www.npmjs.com/package/mongo-crud)
 [![License: MIT](https://img.shields.io/npm/l/mongo-crud.svg)](https://github.com/wryi/mongo-crud/blob/main/LICENSE)
 [![Node.js](https://img.shields.io/node/v/mongo-crud)](https://nodejs.org/)
 
+**Website:** [mongo-crud.dev](https://mongo-crud.dev) · **Repo:** [github.com/wryi/mongo-crud](https://github.com/wryi/mongo-crud)
+
 A simple CRUD wrapper for MongoDB on Node.js. The library exposes named database instances and collection-bound operations (`insert`, `find`, `update`, `remove`).
+
+<p align="center">
+  <img src="assets/mongo-crud-feature.png" alt="mongo-crud — Node.js MongoDB library" width="640" />
+</p>
 
 **Requirements:** Node.js 18+ and a running MongoDB instance.
 
@@ -142,6 +148,22 @@ Planned breaking changes for a future **2.0.0** release:
 Non-breaking improvements in recent 1.x releases include accurate documentation, CI, unit tests, and collection-bound objects from `using()` for safe concurrent access.
 
 See [GitHub Issues](https://github.com/wryi/mongo-crud/issues) for tracking.
+
+## Brand assets
+
+Logo, banner, and CRUD iconography live in [`assets/`](assets/):
+
+| File | Use |
+|------|-----|
+| `mongo-crud-icon.png` | GitHub / npm avatar, favicon source |
+| `mongo-crud-feature.png` | README hero, portfolio banner |
+| `logo-icon.svg` | Scalable square mark |
+| `logo-horizontal.svg` | Light-background wordmark |
+| `banner-feature.svg` | Scalable portfolio banner (SVG) |
+| `icons/insert.svg` … `remove.svg` | CRUD operation icons |
+| `icons/iconography-sheet.svg` | All four icons on one sheet |
+
+**Palette:** slate `#0f172a`, emerald `#10b981` / `#059669`, find `#3b82f6`, update `#f59e0b`, remove `#ef4444`.
 
 ## Dependencies
 

@@ -22,8 +22,8 @@
   },
   "scripts": {
     "test": "npm run test:unit && npm run test:integration",
-    "test:integration": "mocha test/*.test.js",
-    "test:unit": "mocha test/unit/**/*.test.js"
+    "test:integration": "mocha test/dbinterface.test.js test/instance.manager.test.js",
+    "test:unit": "mocha --recursive test/unit"
   },
   "repository": {
     "type": "git",

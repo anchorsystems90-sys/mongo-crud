@@ -42,24 +42,39 @@ describe('DBInterface.Class', function () {
   });
 
   describe('#using', function () {
-    it('should set the object collection for executing queries and return self for chaining.', function () {
+    it('should return a collection-bound object with CRUD methods.', function () {
       var dbinterface = new DBInterface();
       assert.isFunction(dbinterface.using);
 
-      var interface = dbinterface.using('sample');
-      assert.isNotNull(dbinterface.collection);
-      assert.isString(dbinterface.collection);
-      assert.equal(dbinterface.collection, 'sample');
-      assert.deepEqual(dbinterface, interface);
+      var collection = dbinterface.using('sample');
+      assert.notEqual(collection, dbinterface);
+      assert.isUndefined(dbinterface.collection);
+      assert.isFunction(collection.insert);
+      assert.isFunction(collection.find);
+      assert.isFunction(collection.update);
+      assert.isFunction(collection.remove);
+    });
+
+    it('should return independent objects for different collections.', function () {
+      var dbinterface = new DBInterface();
+      var people = dbinterface.using('People');
+      var orders = dbinterface.using('Orders');
+
+      assert.notEqual(people, orders);
+      assert.isUndefined(dbinterface.collection);
+    });
+
+    it('should throw when no collection is specified.', function () {
+      var dbinterface = new DBInterface();
+      assert.throws(function () { dbinterface.using(); }, Error);
     });
   });
 
   describe('#insert()', function () {
     it('should add person object to the People collection.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
 
-      dbinterface.insert(person, function (err, result) {
+      collection.insert(person, function (err, result) {
         assert.isNull(err, 'there was no error');
         assert.isNotNull(result, 'there was no error');
         assert.equal(1, result.result.ok);
@@ -71,12 +86,9 @@ describe('DBInterface.Class', function () {
 
   describe('#find()', function() {
     it('should find all people records.', function (done){
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
-
-      assert.isString(dbinterface.collection);
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.find(function (err, result) {
+      collection.find(function (err, result) {
         if(err) return done(err);
         assert.isAtLeast(result.length, 1, 'there is at least one person record returned.');
         done();
@@ -84,10 +96,9 @@ describe('DBInterface.Class', function () {
     });
 
     it('should find people records with the name `Kalidia`.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.find({'name': 'Kalidia'}, function (err, people) {
+      collection.find({'name': 'Kalidia'}, function (err, people) {
         if(err) return done(err);
         
         assert.isArray(people);
@@ -104,10 +115,9 @@ describe('DBInterface.Class', function () {
 
   describe('#update()', function () {
     it('should update all people records with name `Kalidia` to property rank: `Novice`.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.update({'rank': 'Novice'}, {'name': 'Kalidia'}, function (err, result) {
+      collection.update({'rank': 'Novice'}, {'name': 'Kalidia'}, function (err, result) {
         if (err) return done(err);
         assert.equal(result.ok, 1, 'record updated');
         assert.isAtLeast(result.n, 1, 'only one record updated');
@@ -118,10 +128,9 @@ describe('DBInterface.Class', function () {
     it('should update the newly inserted person record in the people collection.', function (done) {
       person.name = "Cherlton";
       person.position = "Developer";
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.update(person, function (err, result) {
+      collection.update(person, function (err, result) {
         if (err) return done(err);
         assert.equal(result.ok, 1, 'record updated');
         assert.equal(result.n, 1, 'only one record updated');
@@ -132,24 +141,21 @@ describe('DBInterface.Class', function () {
 
   describe('#remove()', function () {
     it('should remove all people records with name `Kalidia`.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.remove({'name': 'Kalidia'}, done);
+      collection.remove({'name': 'Kalidia'}, done);
     });
 
     it('should remove the newly inserted person record.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.remove(person, done);
+      collection.remove(person, done);
     });
 
     it('should remove all person records.', function (done) {
-      var dbinterface = new DBInterface();
-      dbinterface.using('sample');
+      var collection = new DBInterface().using('sample');
       
-      dbinterface.remove(done);
+      collection.remove(done);
     });
   });
 });

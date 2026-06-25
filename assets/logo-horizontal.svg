@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="mongo-crud">
+  <defs>
+    <linearGradient id="mc-mark" x1="80" y1="20" x2="80" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(80 80)">
+    <ellipse cx="0" cy="-28" rx="52" ry="15" fill="#6ee7b7"/>
+    <path d="M-52-28v8c0 24 23 44 52 44s52-20 52-44v-8" fill="url(#mc-mark)"/>
+    <ellipse cx="0" cy="0" rx="52" ry="15" fill="#10b981"/>
+    <path d="M-52 0v8c0 24 23 44 52 44s52-20 52-44v-8" fill="none" stroke="#059669" stroke-width="10"/>
+    <ellipse cx="0" cy="28" rx="52" ry="15" fill="#059669"/>
+    <path d="M-72 0c-14 0-26-9-26-20M72 0c14 0 26-9 26-20" fill="none" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="168" y="98" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="52" font-weight="700">mongo-crud</text>
+  <text x="170" y="132" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Node.js · MongoDB · CRUD</text>
+</svg>
